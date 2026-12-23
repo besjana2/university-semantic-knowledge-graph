@@ -1,0 +1,44 @@
+@prefix uni: <https://example.org/university#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uni:Person a rdfs:Class .
+
+uni:Student a rdfs:Class ;
+    rdfs:subClassOf uni:Person .
+
+uni:Professor a rdfs:Class ;
+    rdfs:subClassOf uni:Person .
+
+uni:Course a rdfs:Class .
+uni:Faculty a rdfs:Class .
+uni:University a rdfs:Class .
+
+uni:hasName a rdf:Property ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range xsd:string .
+
+uni:enrolledIn a rdf:Property ;
+    rdfs:domain uni:Student ;
+    rdfs:range uni:Course .
+
+uni:teaches a rdf:Property ;
+    rdfs:domain uni:Professor ;
+    rdfs:range uni:Course .
+
+uni:studiesAt a rdf:Property ;
+    rdfs:domain uni:Student ;
+    rdfs:range uni:Faculty .
+
+uni:worksAt a rdf:Property ;
+    rdfs:domain uni:Professor ;
+    rdfs:range uni:Faculty .
+
+uni:offeredBy a rdf:Property ;
+    rdfs:domain uni:Course ;
+    rdfs:range uni:Faculty .
+
+uni:partOf a rdf:Property ;
+    rdfs:domain uni:Faculty ;
+    rdfs:range uni:University .

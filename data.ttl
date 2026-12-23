@@ -1,0 +1,25 @@
+@prefix uni: <https://example.org/university#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+uni:Arta a uni:Student ;
+    uni:hasName "Arta"^^xsd:string ;
+    uni:enrolledIn uni:SemanticWeb ;
+    uni:studiesAt uni:ComputerScience .
+
+uni:Besnik a uni:Professor ;
+    uni:hasName "Besnik"^^xsd:string ;
+    uni:teaches uni:SemanticWeb ;
+    uni:worksAt uni:ComputerScience .
+
+uni:SemanticWeb a uni:Course ;
+    uni:hasName "Semantic Web"^^xsd:string ;
+    uni:offeredBy uni:ComputerScience .
+
+uni:ComputerScience a uni:Faculty ;
+    uni:hasName "Computer Science"^^xsd:string ;
+    uni:partOf uni:UniversityABC .
+
+uni:UniversityABC a uni:University ;
+    uni:hasName "University ABC"^^xsd:string .
